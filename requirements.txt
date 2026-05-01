@@ -3,7 +3,6 @@ pandas
 numpy
 scikit-learn
 joblib
-pycaret[base]
 catboost>=1.2
 lightgbm
 xgboost
