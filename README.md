@@ -1,5 +1,7 @@
 # 현대 미술 낙찰가 예측 프로젝트
 
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://contemporary-art-auction-price-prediction-cy7ib3kumfrcq4hyeumg.streamlit.app/)
+
 한국 경매 데이터를 기반으로 **현대 미술 작품의 낙찰가를 예측**하고, 예측 모델을 실제 서비스로 배포하는 End-to-End MLOps 프로젝트입니다.
 
 ---
@@ -60,6 +62,8 @@ PyCaret AutoML (MAE 최적화, 10-Fold CV)
 
 ### Streamlit Web UI
 작품 정보를 탭별로 입력하면 예상 낙찰가를 즉시 확인할 수 있습니다.
+
+🔗 **[앱 바로가기](https://contemporary-art-auction-price-prediction-cy7ib3kumfrcq4hyeumg.streamlit.app/)**
 
 ### FastAPI REST API
 외부 서비스에서 JSON으로 예측 요청을 보낼 수 있는 API 서버입니다.
