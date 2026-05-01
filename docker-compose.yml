@@ -1,0 +1,21 @@
+services:
+
+  # Level 2: FastAPI (REST API 서버)
+  fastapi:
+    build: ./fastapi_app
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/models   # 학습된 모델 파일 공유
+    environment:
+      - MODEL_PATH=/models/auction_model
+
+  # Level 1: Streamlit (웹 UI)
+  streamlit:
+    build:
+      context: .
+      dockerfile: streamlit.Dockerfile
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./models:/app/models
