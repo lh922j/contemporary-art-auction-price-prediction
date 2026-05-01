@@ -1,7 +1,7 @@
+import joblib
 import numpy as np
 import pandas as pd
 import streamlit as st
-from pycaret.regression import load_model, predict_model
 
 WAN_TO_WON = 10_000
 
@@ -9,7 +9,7 @@ st.set_page_config(page_title="미술품 경매 낙찰가 예측", page_icon="�
 
 @st.cache_resource
 def get_model():
-    return load_model("models/auction_model")
+    return joblib.load("models/auction_model.pkl")
 
 model = get_model()
 
@@ -108,12 +108,12 @@ if st.button("💰 낙찰가 예측", type="primary", use_container_width=True):
         "Ratio_Green":              ratio_green,
     }])
 
-    result    = predict_model(model, data=input_df)
-    log_price = float(result["prediction_label"].values[0])
+    log_price = float(model.predict(input_df)[0])
     price_wan = float(np.expm1(log_price))
+    price_won = round(price_wan * WAN_TO_WON)
 
-    st.success(f"### 예상 낙찰가: **{price_wan * 10000:,.0f} 원**")
+    st.success(f"### 예상 낙찰가: **{price_won:,} 원**")
     col1, col2, col3 = st.columns(3)
-    col1.metric("만원 단위",     f"{price_wan:,.1f} 만원")
-    col2.metric("원 단위",       f"{price_wan * 10000:,.0f} 원")
-    col3.metric("로그 변환값",   f"{log_price:.4f}")
+    col1.metric("만원 단위",   f"{price_wan:,.1f} 만원")
+    col2.metric("원 단위",     f"{price_won:,} 원")
+    col3.metric("로그 변환값", f"{log_price:.4f}")
